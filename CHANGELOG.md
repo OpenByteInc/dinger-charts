@@ -9,3 +9,5 @@
 - English and Simplified Chinese UI, configurable units and time zones.
 - Optional KLineCharts 9.x adapter and framework integration examples.
 - Offline playground, unit tests, browser tests and package-consumer type checks.
+- Oblique price-cell camera and directional lighting reveal column depth.
+- README gallery, QuantDinger experience link and a prebuilt GitHub Release package.

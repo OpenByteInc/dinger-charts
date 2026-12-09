@@ -2,11 +2,18 @@
 
 **Time × price × volume, in three connected views.**
 
-[简体中文](README.zh-CN.md) · [API](docs/API.md) · [Data model](docs/DATA_MODEL.md) · [Contributing](CONTRIBUTING.md)
+[简体中文](README.zh-CN.md) · [Try in QuantDinger](https://www.quantdinger.com/) · [Download](https://github.com/OpenByteInc/dinger-charts/releases/tag/v0.1.0) · [API](docs/API.md) · [Data model](docs/DATA_MODEL.md)
 
 Dinger Charts is an independent, MIT-licensed browser chart library from Open Byte Inc.
 Explore the same OHLCV data as **3D terrain**, **price cells**, or a **contour heatmap**.
 Use it on its own or as a synchronized subchart beneath an existing candlestick chart.
+
+**Experience it in a trading workspace:** visit [www.quantdinger.com](https://www.quantdinger.com/),
+launch the app, then open **Indicators → Chart style → Dinger**. The hosted app requires sign-in.
+
+![Dinger Charts 3D terrain with in-plot price and volume observations](https://raw.githubusercontent.com/OpenByteInc/dinger-charts/main/docs/images/terrain.png)
+
+*Actual library rendering with synthetic demo data. Colors describe candle direction; price-bin volumes are estimated.*
 
 The core has no Vue, React, QuantDinger service, account, exchange feed or API-key dependency.
 It uses Three.js for rendering. You supply the data; it stays in your application.
@@ -25,6 +32,22 @@ It uses Three.js for rendering. You supply the data; it stays in your applicatio
 estimated uniformly across each candle's low–high range. This is not measured order flow,
 order-book depth, net capital flow or proof of buying/selling pressure. See the [data model](docs/DATA_MODEL.md).
 
+## More views
+
+**3D price cells** — inspect individual time/price bins, with volume shown by height.
+
+![Dinger Charts price cells with visible top and side faces](https://raw.githubusercontent.com/OpenByteInc/dinger-charts/main/docs/images/price-cells.png)
+
+**Contour heatmap** — read the same distribution from above; light mode follows the selected theme color.
+
+![Dinger Charts contour heatmap in a light purple theme](https://raw.githubusercontent.com/OpenByteInc/dinger-charts/main/docs/images/contour-heatmap.png)
+
+**Linked candlesticks** — keep your existing K-line chart and add Dinger underneath, sharing data, history and navigation.
+
+![Dinger Charts synchronized below a KLineCharts candlestick chart](https://raw.githubusercontent.com/OpenByteInc/dinger-charts/main/docs/images/candlestick-integration.png)
+
+All screenshots use the bundled offline playground and synthetic OHLCV data.
+
 ## Run the playground
 
 Use Node.js 22 LTS (minimum 20.19).
@@ -41,22 +64,24 @@ its replay simulates incoming updates and never connects to an exchange.
 
 ## Install in another application
 
-Build a distributable package from the repository:
+Install the prebuilt **v0.1.0** package directly from GitHub Releases:
 
 ```sh
-npm ci
-npm pack
+npm install https://github.com/OpenByteInc/dinger-charts/releases/download/v0.1.0/dinger-charts-0.1.0.tgz
 ```
 
-In your application's directory:
+No clone, build, GitHub account or token is needed. npm installs the Three.js runtime
+dependency automatically; the demo's KLineCharts dependency is not installed.
+
+Alternatively, download the `.tgz` file from the [release page](https://github.com/OpenByteInc/dinger-charts/releases/tag/v0.1.0), then install the local file:
 
 ```sh
 npm install /path/to/dinger-charts-0.1.0.tgz
 ```
 
-This installs the chart library and its Three.js dependency, without installing the demo's
-KLineCharts dependency. A registry release is separate from the GitHub source release;
-these instructions do not assume the unscoped npm name is published.
+The release includes `SHA256SUMS.txt` for download verification. This is a standard npm
+package hosted on GitHub, not an npm registry publication; `npm install dinger-charts`
+by name alone is not available yet. Source builds remain available through `npm ci && npm pack`.
 
 ```js
 import { createDingerChart } from 'dinger-charts'
@@ -128,7 +153,8 @@ npm run build:demo           # Static playground in demo-dist/
 npm pack                    # Distributable tarball; builds automatically
 ```
 
-`dist/`, `demo-dist/`, dependencies and browser screenshots are not committed.
+`dist/`, `demo-dist/`, dependencies and diagnostic screenshots are not committed.
+Selected documentation screenshots are maintained in `docs/images/` and excluded from the install package.
 The package is ESM with explicit CSS. Three.js remains an external runtime dependency.
 Only the adapter imports chart-host concepts; the renderer and core work independently.
 

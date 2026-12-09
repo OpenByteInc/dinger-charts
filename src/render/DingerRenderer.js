@@ -215,7 +215,7 @@ export class DingerRenderer {
     this.stretch = this.compact ? Math.max(1, w / Math.max(h, 1) / 1.6) : 1
     this.scene.scale.x = this.stretch
     this.renderer.setSize(w, h)
-    const half = this.compact ? Math.max(16, 32 / (w / h)) : Math.max(13, 28 / (w / h))
+    const half = this.compact ? Math.max(this.options?.mode === 'touch' ? 18 : 16, 32 / (w / h)) : Math.max(13, 28 / (w / h))
     this.camera.left = -half * w / h
     this.camera.right = half * w / h
     this.camera.top = half
@@ -263,10 +263,12 @@ export class DingerRenderer {
     this.controls.enableRotate = mode !== 'heatmap' && this.navigation === 'rotate'
     this.camera.up.set(0, 1, 0)
     this.controls.target.set(0, mode !== 'heatmap' ? 1 : 0, 0)
-    this.camera.position.set(...(mode !== 'heatmap' ? this.compact ? [2, 32, 32] : [16, 26, 32] : [0, 42, 0.001]))
+    const position = mode === 'heatmap' ? [0, 42, 0.001] : mode === 'touch' ? [12, 22, 36] : this.compact ? [2, 32, 32] : [16, 26, 32]
+    this.camera.position.set(...position)
     this.camera.zoom = 1
     this.controls.update()
     this.camera.updateProjectionMatrix()
+    this.resize()
   }
 
   setData(field, options) {
@@ -283,8 +285,8 @@ export class DingerRenderer {
     const light = theme === 'light'
     const colorsForTheme = options.palette || dingerPalette('#13c2c2', light)
     this.palette = colorsForTheme
-    this.ambientLight.intensity = light ? 2.1 : 1.25
-    this.keyLight.intensity = light ? 1.2 : 1.55
+    this.ambientLight.intensity = mode === 'touch' ? light ? 1.1 : 0.65 : light ? 2.1 : 1.25
+    this.keyLight.intensity = mode === 'touch' ? 2.2 : light ? 1.2 : 1.55
     this.keyLight.color.set(light ? '#ffffff' : '#f1f7ff')
     const domain = fieldDomain(field, layer, through)
     this.domain = domain
@@ -345,7 +347,7 @@ export class DingerRenderer {
       })
       const edgeGeometry = new THREE.BufferGeometry()
       edgeGeometry.setAttribute('position', new THREE.Float32BufferAttribute(edges, 3))
-      this.group.add(new THREE.LineSegments(edgeGeometry, new THREE.LineBasicMaterial({ color: light ? '#34465f' : '#cbdae0', transparent: true, opacity: light ? 0.18 : 0.19 })))
+      this.group.add(new THREE.LineSegments(edgeGeometry, new THREE.LineBasicMaterial({ color: light ? '#34465f' : '#cbdae0', transparent: true, opacity: light ? 0.24 : 0.32 })))
       this.surface = boxes
     }
     this.group.add(this.surface)

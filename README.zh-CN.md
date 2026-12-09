@@ -2,10 +2,17 @@
 
 **以时间、价格、成交量三个维度，观察同一份行情。**
 
-[English](README.md) · [API 文档](docs/API.md) · [数据说明](docs/DATA_MODEL.md)
+[English](README.md) · [前往 QuantDinger 体验](https://www.quantdinger.com/) · [下载安装包](https://github.com/OpenByteInc/dinger-charts/releases/tag/v0.1.0) · [API 文档](docs/API.md) · [数据说明](docs/DATA_MODEL.md)
 
 Dinger Charts 是 Open Byte Inc. 开发的独立 MIT 图表库，提供 **3D 山地、3D 触价、俯视热力与等高线**。
 可以单独使用，也可以作为现有 K 线图的联动附图。
+
+**在完整工作台中体验：**访问 [www.quantdinger.com](https://www.quantdinger.com/)，
+进入应用并登录，打开 **指标 → 图表样式 → Dinger 图**。
+
+![Dinger Charts 3D 山地及图内价量观察](https://raw.githubusercontent.com/OpenByteInc/dinger-charts/main/docs/images/terrain.png)
+
+*图表库实际运行截图，使用模拟演示数据。颜色表示 K 线方向，逐价成交量为估算分布。*
 
 核心不依赖 Vue、React、QuantDinger 服务、登录账号或行情供应商。调用方传入数据即可使用，
 图表库不会请求行情、上传数据、发送遥测或执行交易。
@@ -23,6 +30,22 @@ Dinger Charts 是 Open Byte Inc. 开发的独立 MIT 图表库，提供 **3D 山
 均匀分配，因此属于“价位分布估算”。不是实测主动买卖量、盘口挂单或资金净流入。
 触价视图在这一版也不代表真实逐价成交足迹。具体见[数据说明](docs/DATA_MODEL.md)。
 
+## 更多视图
+
+**3D 触价**：通过柱体高度查看各时间、价位格子的分配量，斜向视角区分顶面与侧面。
+
+![Dinger Charts 3D 触价，可见柱体顶面与侧面](https://raw.githubusercontent.com/OpenByteInc/dinger-charts/main/docs/images/price-cells.png)
+
+**俯视热力与等高线**：从上方查看同一份分布，浅色模式随主题主色调整。
+
+![Dinger Charts 浅色紫色主题的热力与等高线](https://raw.githubusercontent.com/OpenByteInc/dinger-charts/main/docs/images/contour-heatmap.png)
+
+**K 线联动附图**：保留现有 K 线图，在下方加入 Dinger，共享行情、历史加载与时间视窗。
+
+![Dinger Charts 与 KLineCharts 主图联动](https://raw.githubusercontent.com/OpenByteInc/dinger-charts/main/docs/images/candlestick-integration.png)
+
+以上截图均来自仓库内的离线演示，使用模拟 OHLCV 数据。
+
 ## 本地运行
 
 建议使用 Node.js 22 LTS，最低版本 20.19。
@@ -39,11 +62,23 @@ npm run dev
 
 ## 接入自己的系统
 
-在图表库目录运行 `npm pack`，得到 `dinger-charts-0.1.0.tgz`。在自己的项目安装：
+直接安装 GitHub Releases 提供的 **v0.1.0** 构建包：
+
+```sh
+npm install https://github.com/OpenByteInc/dinger-charts/releases/download/v0.1.0/dinger-charts-0.1.0.tgz
+```
+
+无需克隆或编译仓库，也不需要 GitHub 账号或令牌。npm 会自动安装 Three.js 运行时依赖，
+不会安装演示使用的 KLineCharts。
+
+也可以从[发布页](https://github.com/OpenByteInc/dinger-charts/releases/tag/v0.1.0)下载 `.tgz` 后本地安装：
 
 ```sh
 npm install /path/to/dinger-charts-0.1.0.tgz
 ```
+
+发布页附带 `SHA256SUMS.txt`，可用于核对下载文件。这是托管在 GitHub 的标准 npm 安装包；
+当前尚未发布到 npm 注册表，因此暂时不能直接使用 `npm install dinger-charts`。
 
 ```js
 import { createDingerChart } from 'dinger-charts'
@@ -94,8 +129,9 @@ npm run build:demo
 npm pack
 ```
 
-GitHub 源码开源与 npm 注册表发布是两件事；当前安装说明以源码构建的压缩包为准。
+如需自己构建安装包，在仓库运行 `npm ci` 和 `npm pack`。
 发布包包含 ESM、CSS、类型声明和许可证，Three.js 为独立运行时依赖。
+README 截图保存在 `docs/images/`，不进入安装包。
 
 ## 许可证
 
