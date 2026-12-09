@@ -1,0 +1,40 @@
+{
+  "name": "dinger-charts",
+  "version": "0.1.0",
+  "description": "Framework-independent 3D time-price-volume charts: terrain, price cells and contour heatmaps.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Open Byte Inc.",
+  "repository": { "type": "git", "url": "https://github.com/OpenByteInc/dinger-charts.git" },
+  "homepage": "https://github.com/OpenByteInc/dinger-charts#readme",
+  "bugs": "https://github.com/OpenByteInc/dinger-charts/issues",
+  "keywords": ["dinger", "charts", "3d", "ohlcv", "heatmap", "volume", "webgl"],
+  "main": "./dist/dinger-charts.js",
+  "module": "./dist/dinger-charts.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/dinger-charts.js" },
+    "./adapters/klinecharts": { "types": "./dist/klinecharts.d.ts", "import": "./dist/klinecharts.js" },
+    "./style.css": "./dist/dinger-charts.css"
+  },
+  "files": ["dist", "licenses", "LICENSE", "THIRD_PARTY_NOTICES.md", "README.md", "README.zh-CN.md"],
+  "sideEffects": ["**/*.css"],
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/copy-types.mjs",
+    "build:demo": "vite build --config vite.demo.config.js && node scripts/check-build.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:browser": "playwright test",
+    "test:types": "tsc -p tests/tsconfig.json",
+    "prepack": "npm run build",
+    "check": "npm test && npm run build && npm run test:types"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "klinecharts": "9.8.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Dinger Charts — an independent, MIT-licensed 3D time–price–volume chart library." />
+    <title>Dinger Charts · Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="masthead">
+        <a class="wordmark" href="./" aria-label="Dinger Charts">dinger<span>charts</span><i></i></a>
+        <nav><span class="license">MIT · v0.1.0</span><a href="https://github.com/OpenByteInc/dinger-charts" target="_blank" rel="noreferrer">GitHub ↗</a><button id="locale" type="button">中文</button></nav>
+      </header>
+      <section class="intro">
+        <div><p class="eyebrow" data-copy="eyebrow"></p><h1 data-copy="title"></h1><p class="subtitle" data-copy="subtitle"></p></div>
+        <div class="intro-aside"><span data-copy="independent"></span><span data-copy="bringData"></span><span data-copy="license"></span></div>
+      </section>
+      <section class="workspace" aria-label="Chart playground">
+        <div class="controls">
+          <div class="segmented"><button id="standalone" type="button" data-copy="standalone"></button><button id="linked" type="button" data-copy="linked"></button></div>
+          <span class="fixture-label" data-copy="fixture"></span>
+          <div class="preferences"><label><span data-copy="color"></span><input id="accent" type="color" value="#13c2c2" /></label><button id="theme" type="button"></button></div>
+        </div>
+        <div id="host-wrap" hidden><div class="host-heading"><span>DEMO / USD · 1m</span><span data-copy="linkedHint"></span></div><div id="host-chart"></div></div>
+        <div id="chart"></div>
+        <div class="playback"><button id="history" type="button" data-copy="history"></button><button id="replay" type="button"></button><button id="fit" type="button" data-copy="fit"></button><span id="sample-count"></span><span id="demo-status" role="status"></span></div>
+      </section>
+      <section class="developer">
+        <div><p class="eyebrow" data-copy="apiEyebrow"></p><h2 data-copy="integration"></h2><p data-copy="integrationDetail"></p><a href="https://github.com/OpenByteInc/dinger-charts#readme" data-copy="docs"></a></div>
+        <pre><code>const chart = createDingerChart(container, {
+  view: 'terrain',
+  theme: { mode: 'dark', primary: '#13c2c2' },
+  volumeUnit: 'units'
+})
+
+chart.setData(candles)
+chart.update(latestCandle)
+chart.prepend(olderCandles)</code></pre>
+      </section>
+      <footer class="page-footer"><span>Dinger Charts · Open Byte Inc.</span><span data-copy="footer"></span></footer>
+    </main>
+    <script type="module" src="/examples/main.js"></script>
+  </body>
+</html>

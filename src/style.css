@@ -1,0 +1,60 @@
+.dinger-chart { --dg-bg:#141414; --dg-fg:#d6d9df; --dg-muted:#9da9b8; --dg-border:#ffffff18; position:relative; display:flex; flex-direction:column; height:100%; min-height:260px; min-width:0; overflow:hidden; box-sizing:border-box; background:var(--dg-bg); color:var(--dg-fg); font:12px/1.5 system-ui,sans-serif; isolation:isolate; }
+.dinger-chart[data-theme="light"] { --dg-bg:#fff; --dg-fg:#273142; --dg-muted:#5f6d80; --dg-border:#10203020; }
+.dinger-chart *, .dinger-chart *::before, .dinger-chart *::after { box-sizing:border-box; }
+.dinger-chart [hidden] { display:none !important; }
+.dinger-chart button { font:inherit; color:inherit; cursor:pointer; }
+.dinger-chart button:focus-visible, .dinger-chart [tabindex]:focus-visible { outline:2px solid var(--dg-active); outline-offset:-2px; }
+.dinger-chart button:disabled { opacity:.45; cursor:default; }
+.dinger-chart .dinger-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 12px; border-bottom:1px solid var(--dg-border); flex-shrink:0; }
+.dinger-chart .dinger-brand { font:11px ui-monospace,monospace; letter-spacing:.12em; margin-right:6px; }
+.dinger-chart .dinger-modes, .dinger-chart .dinger-tools { display:flex; align-items:center; gap:4px; }
+.dinger-chart .dinger-tools { margin-left:auto; }
+.dinger-chart .dinger-button { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:32px; padding:5px 9px; border:1px solid transparent; border-radius:5px; background:transparent; white-space:nowrap; }
+.dinger-chart .dinger-button:hover, .dinger-chart .dinger-button[aria-pressed="true"] { color:var(--dg-active); background:var(--dg-fill); }
+.dinger-chart .dinger-icon { font-size:17px; line-height:1; }
+.dinger-chart .dinger-tools .dinger-button:nth-child(n+2) .dinger-button-label { display:none; }
+.dinger-chart .dinger-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 14px; color:var(--dg-muted); font-size:10px; flex-shrink:0; }
+.dinger-chart .dinger-source { cursor:help; border-bottom:1px dotted var(--dg-muted); }
+.dinger-chart .dinger-legend { display:flex; align-items:center; gap:12px; white-space:nowrap; }
+.dinger-chart .dinger-up { color:var(--dg-up); }
+.dinger-chart .dinger-down { color:var(--dg-down); }
+.dinger-chart .dinger-gradient { width:56px; height:5px; border-radius:4px; background:var(--dg-heatmap); }
+.dinger-chart .dinger-viewport { position:relative; flex:1; min-height:160px; overflow:hidden; }
+.dinger-chart .dinger-scene { position:absolute; inset:0; overflow:hidden; }
+.dinger-chart .dinger-scene canvas { display:block; touch-action:none; outline-offset:-2px; }
+.dinger-chart .axis-label { position:absolute; transform:translate(-50%,-50%); pointer-events:none; white-space:nowrap; font:10px ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--dg-muted); }
+.dinger-chart .axis-title { color:var(--dg-fg); font-size:11px; font-family:inherit; }
+.dinger-chart .selected-sample-tag, .dinger-chart .live-price-label { padding:3px 6px; color:var(--dg-path); background:var(--dg-bg); border:1px solid var(--dg-path-border); border-radius:4px; }
+.dinger-chart .axis-leaders { pointer-events:none; position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:var(--dg-muted); stroke-width:.6; opacity:.55; }
+.dinger-chart .judgement-label { background:var(--dg-bg); padding:2px 5px; border-radius:3px; font-family:inherit; }
+.dinger-chart .judgement-label--center { color:var(--dg-center); }
+.dinger-chart .judgement-label--upper { color:var(--dg-down); }
+.dinger-chart .judgement-label--lower { color:var(--dg-up); }
+.dinger-chart .event-label { pointer-events:auto; min-height:28px; padding:4px 7px; border:1px solid var(--dg-border); border-left:2px solid var(--dg-muted); border-radius:4px; color:var(--dg-fg); background:var(--dg-bg); font:11px/1.3 system-ui,sans-serif; box-shadow:0 2px 6px #00000010; }
+.dinger-chart .event-label--up { border-left-color:var(--dg-up); }
+.dinger-chart .event-label--down { border-left-color:var(--dg-down); }
+.dinger-chart .event-label--stall { border-left-color:var(--dg-center); }
+.dinger-chart .event-label[aria-pressed="true"] { outline:1px solid var(--dg-active); background:var(--dg-fill); }
+.dinger-chart .contour-label { padding:1px 4px; background:var(--dg-bg); border:1px solid var(--dg-border); border-radius:3px; }
+.dinger-chart .dinger-observation { position:absolute; top:6px; right:12px; max-width:min(390px,calc(100% - 24px)); z-index:2; }
+.dinger-chart .dinger-summary { display:block; margin-left:auto; border:1px solid var(--dg-border); padding:5px 9px; border-radius:5px; background:var(--dg-bg); color:var(--dg-muted); font-size:11px; }
+.dinger-chart .dinger-evidence { position:relative; padding:16px; margin-top:5px; border:1px solid var(--dg-border); border-radius:6px; background:var(--dg-bg); box-shadow:0 8px 32px #00000020; }
+.dinger-chart .dinger-close { position:absolute; right:4px; top:4px; border:0; background:none; padding:0 6px; font-size:20px; }
+.dinger-chart .dinger-explanation { margin:0 14px 12px 0; }
+.dinger-chart .dinger-metrics { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:12px; margin:0 0 12px; }
+.dinger-chart .dinger-metrics dt { color:var(--dg-muted); font-size:10px; }
+.dinger-chart .dinger-metrics dd { margin:3px 0 0; font-variant-numeric:tabular-nums; font-weight:600; }
+.dinger-chart .dinger-evidence small { color:var(--dg-muted); font-size:10px; }
+.dinger-chart .dinger-status { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; padding:24px; text-align:center; color:var(--dg-muted); }
+.dinger-chart .dinger-status .dinger-button { border-color:var(--dg-border); }
+.dinger-chart .dinger-footer { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:6px 12px; border-top:1px solid var(--dg-border); font:10px/1.4 ui-monospace,monospace; color:var(--dg-muted); flex-shrink:0; }
+.dinger-chart .dinger-readout, .dinger-chart .dinger-range { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media (max-width:640px) {
+  .dinger-chart .dinger-toolbar { padding:6px; gap:4px; }
+  .dinger-chart .dinger-brand { display:none; }
+  .dinger-chart .dinger-button { padding:5px 6px; font-size:11px; }
+  .dinger-chart .dinger-tools { margin-left:0; }
+  .dinger-chart .dinger-legend { gap:6px; font-size:9px; }
+  .dinger-chart .dinger-meta { padding:6px 8px; }
+  .dinger-chart .dinger-range { display:none; }
+}
